@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071323">
+  <meta name="description" content="Axora brings desktop-style DICOM tools to a modern cross-platform viewer, with linked MPR, 3D volume rendering, and saved key images.">
+  <title>Axora | DICOM viewer</title>
+  <link rel="icon" type="image/png" href="brand-mark.png">
+  <link rel="apple-touch-icon" href="brand-mark.png">
+  <link rel="stylesheet" href="home.css">
+  <script src="study-demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Axora home">
+      <img src="brand-mark.png" width="56" height="56" alt="">
+      <span>Axora</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#download">Download</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Desktop DICOM tools, made for touch.</h1>
+        <p>Open a DICOM file or ZIP and start browsing. Axora pairs a modern, touch-friendly interface with tools like linked MPR, 3D volume rendering, measurements, and saved key images.</p>
+        <div class="hero-actions">
+          <a class="button" href="#download">Try Axora</a>
+          <a class="demo-link" href="#preview">Try the browser demo</a>
+        </div>
+      </div>
+
+      <div class="preview" id="preview">
+        <noscript><img class="demo-fallback" src="viewer.webp" width="720" height="1280" alt="Axora showing a synthetic CT study in the 2D viewer."></noscript>
+        <div id="study-demo" hidden>
+          <div class="preview-controls" role="group" aria-label="Study view">
+            <button type="button" data-mode="slice" aria-controls="demo-slice" aria-pressed="true">2D viewer</button>
+            <button type="button" data-mode="mpr" aria-controls="demo-mpr" aria-pressed="false">MPR</button>
+            <button type="button" data-mode="volume" aria-controls="demo-volume" aria-pressed="false">3D volume</button>
+          </div>
+          <div id="demo-slice" class="demo-panel">
+            <div class="scan scan-single">
+              <span>Axial</span>
+              <canvas tabindex="0" aria-describedby="slice-hint" data-plane="slice" width="96" height="96" aria-label="Axial slice of the synthetic study"></canvas>
+            </div>
+            <label class="demo-range">Slice <input type="range" data-axis="2" min="1" max="96" value="48"><output>48 / 96</output></label>
+            <p id="slice-hint" class="demo-hint">Drag vertically through the scan. With the scan focused, use ↑ and ↓.</p>
+          </div>
+          <div id="demo-mpr" class="demo-panel" hidden>
+            <div class="scan-grid">
+              <div class="scan"><span>Axial</span><canvas data-plane="axial" width="96" height="96" aria-label="Axial plane"></canvas></div>
+              <div class="scan"><span>Sagittal</span><canvas data-plane="sagittal" width="96" height="96" aria-label="Sagittal plane"></canvas></div>
+              <div class="scan"><span>Coronal</span><canvas data-plane="coronal" width="96" height="96" aria-label="Coronal plane"></canvas></div>
+            </div>
+            <div class="mpr-ranges">
+              <label>Axial <input type="range" data-axis="2" min="1" max="96" value="48"></label>
+              <label>Sagittal <input type="range" data-axis="0" min="1" max="96" value="48"></label>
+              <label>Coronal <input type="range" data-axis="1" min="1" max="96" value="48"></label>
+            </div>
+            <p class="demo-hint">Drag the crosshairs in any plane to update the other two views.</p>
+          </div>
+          <div id="demo-volume" class="demo-panel" hidden>
+            <div class="scan scan-single">
+              <span>Volume rendering</span>
+              <canvas tabindex="0" aria-describedby="volume-hint" id="volume-canvas" width="140" height="140" aria-label="Rotatable 3D rendering of the synthetic study"></canvas>
+            </div>
+            <div class="volume-tools">
+              <div role="group" aria-label="Drag action">
+                <button type="button" data-drag-mode="rotate" aria-pressed="true">Rotate</button>
+                <button type="button" data-drag-mode="pan" aria-pressed="false">Pan</button>
+              </div>
+              <div role="group" aria-label="Zoom and reset">
+                <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                <button id="volume-reset" type="button">Reset</button>
+              </div>
+            </div>
+            <p id="volume-hint" class="demo-hint">Drag the volume to rotate it, or choose Pan to move it. Use + and − to zoom.</p>
+          </div>
+          <p class="demo-caption">Interactive demo with a synthetic CT study</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">What you can do with a study</h2>
+      <ol>
+        <li><h3>Browse by series</h3><p>Open a study from your files, switch series, and adjust window and level as you scroll.</p></li>
+        <li><h3>Navigate three planes</h3><p>Move the crosshairs in a supported volume to locate the same point in axial, sagittal, and coronal views.</p></li>
+        <li><h3>Rotate a 3D volume</h3><p>Turn a supported volume to inspect it from a different angle, then zoom in for a closer look.</p></li>
+        <li><h3>Save a key image</h3><p>Flag a slice, multiplanar view, or 3D view. Reopen the saved view from the key image list.</p></li>
+      </ol>
+    </section>
+
+    <aside class="roadmap" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title">AI tools in development</h2>
+      <p>The current viewer includes 2D, MPR, and 3D. AI-assisted features are planned for a future release.</p>
+    </aside>
+
+    <section class="downloads" id="download" aria-labelledby="download-title">
+      <div>
+        <h2 id="download-title">Get Axora</h2>
+        <p>Local studies open without an Axora account.</p>
+      </div>
+      <dl>
+        <dt>iPhone and iPad</dt>
+        <dd>
+          <a class="store-link" href="sidestore://source?url=https://forcefidele.com/sidestore/source.json">Open in SideStore</a>
+          <span>Requires SideStore. <a href="../sidestore/source.json">Open the source</a> and copy its URL if you’re setting it up manually.</span>
+        </dd>
+        <dt>Android</dt>
+        <dd>Google Play release in preparation.</dd>
+        <dt>macOS</dt>
+        <dd>Desktop build in development.</dd>
+        <dt>Windows and Linux</dt>
+        <dd>Planned platforms.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span class="footer-brand">Axora <small>Not for diagnostic use.</small></span>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="mailto:forcefidele@protonmail.com">Contact</a>
+  </footer>
+</body>
+</html>

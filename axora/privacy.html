@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Axora Privacy Policy</title>
+	<link rel="icon" type="image/png" href="brand-mark.png">
+	<link rel="apple-touch-icon" href="brand-mark.png">
+	<style>
+		body {
+			font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+			padding: 1em;
+			max-width: 800px;
+			margin: 0 auto;
+			line-height: 1.5;
+		}
+
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.65em;
+			margin-bottom: 1.5em;
+			color: inherit;
+			font-weight: 700;
+			text-decoration: none;
+		}
+
+		h2 {
+			font-size: 1em;
+			margin-top: 1.5em;
+		}
+
+		.brand img {
+			width: 48px;
+			height: 48px;
+			border-radius: 12px;
+		}
+	</style>
+</head>
+
+<body>
+	<a class="brand" href="./" aria-label="Axora home">
+		<img src="brand-mark.png" width="48" height="48" alt="">
+		<span>Axora</span>
+	</a>
+	<main>
+		<h1>Axora — Privacy Policy</h1>
+		<p><em>Last updated November 30, 2026</em></p>
+		<p>
+			Axora is a DICOM viewer published by Force Fidele Kien. This policy explains how Axora handles
+			medical images and related information when you open, store, or transfer a study.
+		</p>
+
+		<h2>Studies and data on your device</h2>
+		<p>
+			When you open or import a study, Axora reads the images, DICOM headers, and any supported documents
+			or videos in the files you select. These files can contain sensitive health information and identifiers
+			such as a patient’s name, birth date, medical record number, and study date. Axora processes them on
+			your device to display, organize, and export studies. Viewing local files does not require an account
+			or an upload to the publisher.
+		</p>
+		<p>
+			Axora may keep local copies of imported, received, or extracted files, along with study indexes,
+			archive entries, saved key images, and settings such as configured PACS locations. On Android,
+			Axora uses the system file picker and share sheet to access files you choose and may copy those
+			files into its local cache.
+		</p>
+
+		<h2>Transfers you configure or initiate</h2>
+		<ul>
+			<li><strong>PACS.</strong> When you use a configured picture archiving and communication system,
+				Axora exchanges connection details, search criteria, study identifiers, and DICOM files as needed
+				to search, retrieve, or send studies. If you enable the DICOM listener, Axora can receive studies
+				from other DICOM systems. Axora’s built-in DICOM connection uses TCP without TLS. Use an
+				authorized, protected network for sensitive studies.</li>
+			<li><strong>External integrations.</strong> If you configure and use the optional URL integration,
+				Axora sends the selected image’s DICOM instance identifier to the address you specify.</li>
+			<li><strong>Exports and sharing.</strong> When you export, copy, or share a file, the destination you
+				choose can receive the image and any included identifiers. A destination may be another app,
+				a storage provider, or a server managed by your organization. Its retention and privacy practices
+				apply to the copy it receives.</li>
+		</ul>
+
+		<h2>Analytics, advertising, and support</h2>
+		<p>
+			Axora does not include advertising or analytics trackers, sell personal information, or
+			automatically send studies or Axora debug logs to the publisher. If you enable debug logging,
+			Axora keeps the log on your device and shares it only when you choose to export or send it.
+			Logs may include file paths and technical details. If you contact us, we receive your email
+			address and the information you provide and use them to respond. Please send synthetic examples
+			and remove patient information from any files or logs you share with support.
+		</p>
+
+		<h2>Retention and deletion</h2>
+		<p>
+			Axora uses temporary storage for some imports and retrieved studies. Saved archives, received files,
+			and settings may remain in app storage. You can remove saved items where the app offers deletion,
+			or clear Axora’s app storage from Android Settings to remove its local app data. Uninstalling the
+			app also removes its local app storage. Original files, separately saved exports, and copies sent
+			to other systems must be managed at their respective locations. Your device’s backup and restore
+			settings may affect which app data is backed up or restored.
+		</p>
+		<p>
+			We retain support correspondence as needed to respond and follow up. You can ask us to delete
+			support information by emailing the address below.
+		</p>
+
+		<h2>Changes and contact</h2>
+		<p>
+			We will update the date at the top of this page when the policy changes.
+			For privacy questions or requests, email
+			<a href="mailto:forcefidele@protonmail.com">forcefidele@protonmail.com</a>.
+		</p>
+	</main>
+</body>
+
+</html>

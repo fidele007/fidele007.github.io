@@ -35,53 +35,110 @@
       </div>
 
       <div class="preview" id="preview">
-        <noscript><img class="demo-fallback" src="viewer.webp" width="720" height="1280" alt="Axora showing a synthetic CT study in the 2D viewer."></noscript>
+        <div class="scan scan-single" id="demo-poster">
+          <span>Chest CT</span>
+          <img src="studies/chest-preview.png" width="144" height="144" alt="Axial slice from the Chest CT sample study.">
+        </div>
         <div id="study-demo" hidden>
-          <div class="preview-controls" role="group" aria-label="Study view">
-            <button type="button" data-mode="slice" aria-controls="demo-slice" aria-pressed="true">2D viewer</button>
-            <button type="button" data-mode="mpr" aria-controls="demo-mpr" aria-pressed="false">MPR</button>
-            <button type="button" data-mode="volume" aria-controls="demo-volume" aria-pressed="false">3D volume</button>
-          </div>
-          <div id="demo-slice" class="demo-panel">
-            <div class="scan scan-single">
-              <span>Axial</span>
-              <canvas tabindex="0" aria-describedby="slice-hint" data-plane="slice" width="96" height="96" aria-label="Axial slice of the synthetic study"></canvas>
+          <label class="study-picker">Sample study
+            <select id="demo-study">
+              <option value="chest">Chest CT</option>
+              <option value="cardiac">Cardiac CTA</option>
+            </select>
+          </label>
+          <p id="demo-status" role="status">Loading Chest CT…</p>
+          <fieldset id="demo-controls" disabled>
+            <div class="preview-controls" role="group" aria-label="Study view">
+              <button type="button" data-mode="slice" aria-controls="demo-slice" aria-pressed="true">2D viewer</button>
+              <button type="button" data-mode="mpr" aria-controls="demo-mpr" aria-pressed="false">MPR</button>
+              <button type="button" data-mode="volume" aria-controls="demo-volume" aria-pressed="false">3D volume</button>
             </div>
-            <label class="demo-range">Slice <input type="range" data-axis="2" min="1" max="96" value="48"><output>48 / 96</output></label>
-            <p id="slice-hint" class="demo-hint">Drag vertically through the scan. With the scan focused, use ↑ and ↓.</p>
-          </div>
-          <div id="demo-mpr" class="demo-panel" hidden>
-            <div class="scan-grid">
-              <div class="scan"><span>Axial</span><canvas data-plane="axial" width="96" height="96" aria-label="Axial plane"></canvas></div>
-              <div class="scan"><span>Sagittal</span><canvas data-plane="sagittal" width="96" height="96" aria-label="Sagittal plane"></canvas></div>
-              <div class="scan"><span>Coronal</span><canvas data-plane="coronal" width="96" height="96" aria-label="Coronal plane"></canvas></div>
-            </div>
-            <div class="mpr-ranges">
-              <label>Axial <input type="range" data-axis="2" min="1" max="96" value="48"></label>
-              <label>Sagittal <input type="range" data-axis="0" min="1" max="96" value="48"></label>
-              <label>Coronal <input type="range" data-axis="1" min="1" max="96" value="48"></label>
-            </div>
-            <p class="demo-hint">Drag the crosshairs in any plane to update the other two views.</p>
-          </div>
-          <div id="demo-volume" class="demo-panel" hidden>
-            <div class="scan scan-single">
-              <span>Volume rendering</span>
-              <canvas tabindex="0" aria-describedby="volume-hint" id="volume-canvas" width="140" height="140" aria-label="Rotatable 3D rendering of the synthetic study"></canvas>
-            </div>
-            <div class="volume-tools">
-              <div role="group" aria-label="Drag action">
-                <button type="button" data-drag-mode="rotate" aria-pressed="true">Rotate</button>
-                <button type="button" data-drag-mode="pan" aria-pressed="false">Pan</button>
+            <div id="demo-slice" class="demo-panel">
+              <div class="scan scan-single">
+                <span>Axial</span>
+                <canvas tabindex="0" aria-describedby="slice-hint" data-plane="slice" width="144" height="144" aria-label="Axial CT slice"></canvas>
               </div>
-              <div role="group" aria-label="Zoom and reset">
-                <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
-                <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
-                <button id="volume-reset" type="button">Reset</button>
+              <label class="demo-range">Slice <input type="range" data-axis="2" min="1" max="144" value="73"><output>73 / 144</output></label>
+              <div class="volume-tools">
+                <div role="group" aria-label="Slice navigation">
+                  <button type="button" data-step="-1" aria-label="Previous slice"><span class="slice-chevron" aria-hidden="true"></span></button>
+                  <button type="button" data-step="1" aria-label="Next slice"><span class="slice-chevron" aria-hidden="true"></span></button>
+                  <button type="button" id="cine" aria-pressed="false">Play cine</button>
+                </div>
+                <label>Speed <select id="cine-speed"><option value="6">6 fps</option><option value="12" selected>12 fps</option><option value="24">24 fps</option></select></label>
               </div>
+              <p id="slice-hint" class="demo-hint">Drag up or down to browse slices.</p>
             </div>
-            <p id="volume-hint" class="demo-hint">Drag the volume to rotate it, or choose Pan to move it. Use + and − to zoom.</p>
-          </div>
-          <p class="demo-caption">Interactive demo with a synthetic CT study</p>
+            <div id="demo-mpr" class="demo-panel" hidden>
+              <div class="scan-grid">
+                <div class="scan"><span>Axial</span><canvas aria-describedby="mpr-hint" data-plane="axial" width="144" height="144" aria-label="Axial plane"></canvas></div>
+                <div class="scan"><span>Sagittal</span><canvas aria-describedby="mpr-hint" data-plane="sagittal" width="144" height="144" aria-label="Sagittal plane"></canvas></div>
+                <div class="scan"><span>Coronal</span><canvas aria-describedby="mpr-hint" data-plane="coronal" width="144" height="144" aria-label="Coronal plane"></canvas></div>
+              </div>
+              <div class="mpr-ranges">
+                <label>Axial <input type="range" data-axis="2" min="1" max="144" value="73"></label>
+                <label>Sagittal <input type="range" data-axis="0" min="1" max="144" value="73"></label>
+                <label>Coronal <input type="range" data-axis="1" min="1" max="144" value="73"></label>
+              </div>
+              <div class="demo-options projection-options">
+                <label>Projection <select id="projection"><option value="slice">Single slice</option><option value="max">Maximum intensity</option><option value="min">Minimum intensity</option><option value="mean">Average intensity</option></select></label>
+                <label>Slab <select id="slab" disabled><option value="3">3 slices</option><option value="7" selected>7 slices</option><option value="15">15 slices</option></select></label>
+                <label class="demo-check"><input id="crosshairs" type="checkbox" checked> Crosshairs</label>
+              </div>
+              <p class="demo-hint" id="mpr-hint">Drag the crosshairs to move through all three planes.</p>
+            </div>
+            <div id="demo-volume" class="demo-panel" hidden>
+              <div class="scan scan-single">
+                <span>Volume rendering</span>
+                <canvas tabindex="0" aria-describedby="volume-hint" id="volume-canvas" width="140" height="140" aria-label="Rotatable 3D CT rendering"></canvas>
+              </div>
+              <div class="volume-tools">
+                <div role="group" aria-label="Drag action">
+                  <button type="button" data-drag-mode="rotate" aria-pressed="true">Rotate</button>
+                  <button type="button" data-drag-mode="pan" aria-pressed="false">Pan</button>
+                </div>
+                <div role="group" aria-label="Zoom and reset">
+                  <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                  <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                  <button id="volume-reset" type="button">Reset</button>
+                </div>
+              </div>
+              <div class="demo-options">
+                <label>Render preset <select id="render-preset"><option value="350">Bone</option><option value="200">Angio</option><option value="75">Soft tissue</option></select></label>
+                <label>Orientation <select id="orientation"><option value="oblique">Oblique</option><option value="anterior">Anterior</option><option value="posterior">Posterior</option><option value="lateral">Lateral</option><option value="superior">Superior</option><option value="custom" disabled>Custom</option></select></label>
+              </div>
+              <p id="volume-hint" class="demo-hint">Drag the volume to rotate it, or choose Pan to move it. Use + and − to zoom.</p>
+            </div>
+            <div id="image-tools">
+              <div class="demo-options window-options">
+                <label>Window preset <select id="window-preset">
+                  <option value="custom">Custom</option><option value="abdomen">Abdomen</option><option value="angio">Angio</option><option value="bone">Bone</option><option value="brain">Brain</option><option value="chest">Chest</option><option value="lung">Lung</option>
+                </select></label>
+                <label>Level <input type="number" id="window-level" min="-1024" max="3071" value="-600"></label>
+                <label>Width <input type="number" id="window-width" min="1" max="4096" value="1500"></label>
+              </div>
+              <div class="volume-tools image-actions" role="group" aria-label="Image tools">
+                <button type="button" data-image-action="invert" aria-pressed="false">Invert</button>
+                <button type="button" data-image-action="rotate">Rotate 90°</button>
+                <button type="button" data-image-action="flip" aria-pressed="false">Flip</button>
+                <button type="button" data-image-action="zoom-out" aria-label="Zoom out">−</button>
+                <button type="button" data-image-action="zoom-in" aria-label="Zoom in">+</button>
+                <button type="button" data-image-action="reset">Reset</button>
+              </div>
+              <div class="volume-tools">
+                <label>Drag tool <select id="image-tool"><option value="navigate">Navigate</option><option value="window">Window / level</option><option value="pan">Pan</option><option value="distance">Distance</option><option value="probe">Pixel probe</option></select></label>
+                <button type="button" id="clear-measurement" aria-label="Clear measurement" disabled>Clear</button>
+              </div>
+              <output id="measurement" aria-live="polite"></output>
+            </div>
+            <div class="volume-tools view-actions" role="group" aria-label="Key views and export">
+              <button type="button" id="save-view">Save key view</button>
+              <button type="button" id="restore-view" aria-label="Restore key view" disabled>Restore view</button>
+              <button type="button" id="export-view">Export PNG</button>
+            </div>
+            <p id="key-view-status" role="status"></p>
+          </fieldset>
+          <p class="demo-caption">Resampled CT data for demonstration. <a href="studies/">Study sources and license</a></p>
         </div>
       </div>
     </section>

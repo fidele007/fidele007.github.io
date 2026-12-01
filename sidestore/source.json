@@ -163,6 +163,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.3.1",
+          "buildVersion": "13",
+          "date": "2026-12-01",
+          "localizedDescription": "Refines viewer controls, measurements, and keyboard shortcuts. Adds MPR and 3D key images and improves image export.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.3.1-13/axora-0.3.1-13.ipa",
+          "size": 11497232,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.3.0",
           "buildVersion": "12",
           "date": "2026-11-28",

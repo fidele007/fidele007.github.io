@@ -20,6 +20,15 @@
       "versions": [
         {
           "version": "0.2.1",
+          "buildVersion": "74",
+          "date": "2026-12-02",
+          "localizedDescription": "Dictation in English and French (separate 574 MB voice model, download in the app). Language button on the keyboard's dictation panel.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.1-74/akkhara-keyboard-0.2.1-74.ipa",
+          "size": 50991788,
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.2.1",
           "buildVersion": "73",
           "date": "2026-11-27",
           "localizedDescription": "Akkhara 0.2.1: single words favored on two-finger swipes, drag-delete works with inline completions, and keyboard crash fixes",

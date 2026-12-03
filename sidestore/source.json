@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.2",
+          "buildVersion": "75",
+          "date": "2026-12-04",
+          "localizedDescription": "Akkhara 0.2.2: a word picked twice in a row now overtakes a custom mapping",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.2-75/akkhara-keyboard-0.2.2-75.ipa",
+          "size": 50996817,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.1",
           "buildVersion": "74",
           "date": "2026-12-02",

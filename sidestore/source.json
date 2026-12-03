@@ -172,6 +172,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.0",
+          "buildVersion": "14",
+          "date": "2026-12-03",
+          "localizedDescription": "Axi assistant: chat about the open scan, streamed replies, report preview and copy. Key images as a list with per-image Export and Remove. Fixes and polish.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.0-14/axora-0.4.0-14.ipa",
+          "size": 10289718,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.3.1",
           "buildVersion": "13",
           "date": "2026-12-01",

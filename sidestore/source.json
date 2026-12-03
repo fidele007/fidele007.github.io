@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.1",
+          "buildVersion": "15",
+          "date": "2026-12-04",
+          "localizedDescription": "Easier annotation dragging, thicker arrows, and MPR axis handles and 3D rotate on touch screens.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.1-15/axora-0.4.1-15.ipa",
+          "size": 10286028,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.0",
           "buildVersion": "14",
           "date": "2026-12-03",

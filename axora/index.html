@@ -30,35 +30,42 @@
         <p>Open a DICOM file or ZIP and start browsing. Axora pairs a modern, touch-friendly interface with tools like linked MPR, 3D volume rendering, measurements, and saved key images.</p>
         <div class="hero-actions">
           <a class="button" href="#download">Try Axora</a>
-          <a class="demo-link" href="#preview">Try the browser demo</a>
         </div>
       </div>
 
-      <div class="preview" id="preview">
+      <section class="preview" id="preview" aria-labelledby="preview-title">
+        <header class="preview-header">
+          <h2 id="preview-title">Interactive CT demo</h2>
+          <select id="demo-study" aria-label="Sample study" hidden>
+            <option value="chest">Chest CT</option>
+            <option value="cardiac">Cardiac CTA</option>
+          </select>
+        </header>
         <div class="scan scan-single" id="demo-poster">
           <span>Chest CT</span>
           <img src="studies/chest-preview.png" width="144" height="144" alt="Axial slice from the Chest CT sample study.">
         </div>
         <div id="study-demo" hidden>
-          <label class="study-picker">Sample study
-            <select id="demo-study">
-              <option value="chest">Chest CT</option>
-              <option value="cardiac">Cardiac CTA</option>
-            </select>
-          </label>
           <p id="demo-status" role="status">Loading Chest CT…</p>
           <fieldset id="demo-controls" disabled>
             <div class="preview-controls" role="group" aria-label="Study view">
-              <button type="button" data-mode="slice" aria-controls="demo-slice" aria-pressed="true">2D viewer</button>
+              <button type="button" data-mode="slice" aria-controls="demo-slice" aria-pressed="true">2D slices</button>
               <button type="button" data-mode="mpr" aria-controls="demo-mpr" aria-pressed="false">MPR</button>
               <button type="button" data-mode="volume" aria-controls="demo-volume" aria-pressed="false">3D volume</button>
             </div>
             <div id="demo-slice" class="demo-panel">
-              <div class="scan scan-single">
-                <span>Axial</span>
-                <canvas tabindex="0" aria-describedby="slice-hint" data-plane="slice" width="144" height="144" aria-label="Axial CT slice"></canvas>
+              <div class="slice-stage">
+                <div class="scan scan-single">
+                  <span>Axial</span>
+                  <canvas tabindex="0" aria-describedby="slice-hint" data-plane="slice" width="144" height="144" aria-label="Axial CT slice"></canvas>
+                </div>
+                <div class="slice-rail">
+                  <label for="slice-position">Slice</label>
+                  <input id="slice-position" type="range" aria-orientation="vertical" data-axis="2" min="1" max="144" value="73">
+                  <output for="slice-position" aria-live="off"><span id="slice-index">73</span><span id="slice-total">/ 144</span></output>
+                </div>
               </div>
-              <label class="demo-range">Slice <input type="range" data-axis="2" min="1" max="144" value="73"><output>73 / 144</output></label>
+              <p id="slice-hint" class="demo-hint">Drag the scan up or down to browse slices.</p>
               <div class="volume-tools">
                 <div role="group" aria-label="Slice navigation">
                   <button type="button" data-step="-1" aria-label="Previous slice"><span class="slice-chevron" aria-hidden="true"></span></button>
@@ -67,7 +74,6 @@
                 </div>
                 <label>Speed <select id="cine-speed"><option value="6">6 fps</option><option value="12" selected>12 fps</option><option value="24">24 fps</option></select></label>
               </div>
-              <p id="slice-hint" class="demo-hint">Drag up or down to browse slices.</p>
             </div>
             <div id="demo-mpr" class="demo-panel" hidden>
               <div class="scan-grid">
@@ -75,6 +81,7 @@
                 <div class="scan"><span>Sagittal</span><canvas aria-describedby="mpr-hint" data-plane="sagittal" width="144" height="144" aria-label="Sagittal plane"></canvas></div>
                 <div class="scan"><span>Coronal</span><canvas aria-describedby="mpr-hint" data-plane="coronal" width="144" height="144" aria-label="Coronal plane"></canvas></div>
               </div>
+              <p class="demo-hint" id="mpr-hint">Drag the crosshairs to move through all three planes.</p>
               <div class="mpr-ranges">
                 <label>Axial <input type="range" data-axis="2" min="1" max="144" value="73"></label>
                 <label>Sagittal <input type="range" data-axis="0" min="1" max="144" value="73"></label>
@@ -85,13 +92,13 @@
                 <label>Slab <select id="slab" disabled><option value="3">3 slices</option><option value="7" selected>7 slices</option><option value="15">15 slices</option></select></label>
                 <label class="demo-check"><input id="crosshairs" type="checkbox" checked> Crosshairs</label>
               </div>
-              <p class="demo-hint" id="mpr-hint">Drag the crosshairs to move through all three planes.</p>
             </div>
             <div id="demo-volume" class="demo-panel" hidden>
               <div class="scan scan-single">
                 <span>Volume rendering</span>
                 <canvas tabindex="0" aria-describedby="volume-hint" id="volume-canvas" width="140" height="140" aria-label="Rotatable 3D CT rendering"></canvas>
               </div>
+              <p id="volume-hint" class="demo-hint">Drag the volume to rotate it, or choose Pan to move it. Use + and − to zoom.</p>
               <div class="volume-tools">
                 <div role="group" aria-label="Drag action">
                   <button type="button" data-drag-mode="rotate" aria-pressed="true">Rotate</button>
@@ -107,9 +114,9 @@
                 <label>Render preset <select id="render-preset"><option value="350">Bone</option><option value="200">Angio</option><option value="75">Soft tissue</option></select></label>
                 <label>Orientation <select id="orientation"><option value="oblique">Oblique</option><option value="anterior">Anterior</option><option value="posterior">Posterior</option><option value="lateral">Lateral</option><option value="superior">Superior</option><option value="custom" disabled>Custom</option></select></label>
               </div>
-              <p id="volume-hint" class="demo-hint">Drag the volume to rotate it, or choose Pan to move it. Use + and − to zoom.</p>
             </div>
-            <div id="image-tools">
+            <details id="image-tools">
+              <summary>Image tools</summary>
               <div class="demo-options window-options">
                 <label>Window preset <select id="window-preset">
                   <option value="custom">Custom</option><option value="abdomen">Abdomen</option><option value="angio">Angio</option><option value="bone">Bone</option><option value="brain">Brain</option><option value="chest">Chest</option><option value="lung">Lung</option>
@@ -130,17 +137,11 @@
                 <button type="button" id="clear-measurement" aria-label="Clear measurement" disabled>Clear</button>
               </div>
               <output id="measurement" aria-live="polite"></output>
-            </div>
-            <div class="volume-tools view-actions" role="group" aria-label="Key views and export">
-              <button type="button" id="save-view">Save key view</button>
-              <button type="button" id="restore-view" aria-label="Restore key view" disabled>Restore view</button>
-              <button type="button" id="export-view">Export PNG</button>
-            </div>
-            <p id="key-view-status" role="status"></p>
+            </details>
           </fieldset>
-          <p class="demo-caption">Resampled CT data for demonstration. <a href="studies/">Study sources and license</a></p>
         </div>
-      </div>
+        <p class="demo-caption"><a href="studies/">Study sources and license</a></p>
+      </section>
     </section>
 
     <section class="workflow" aria-labelledby="workflow-title">

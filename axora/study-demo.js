@@ -25,7 +25,7 @@ const planes = {
 };
 const canvases = [...demo.querySelectorAll('[data-plane]')];
 const ranges = [...demo.querySelectorAll('[data-axis]')];
-const sliceReadout = find('.demo-range output');
+const sliceIndex = find('#slice-index');
 const modes = [...demo.querySelectorAll('[data-mode]')];
 let mode = 'slice';
 
@@ -50,7 +50,7 @@ const toolHints = {
 function updateToolHint() {
   const tool = imageTool.value;
   demo.dataset.imageTool = tool;
-  sliceHint.textContent = toolHints[tool] ?? 'Drag up or down to browse slices.';
+  sliceHint.textContent = toolHints[tool] ?? 'Drag the scan up or down to browse slices.';
   mprHint.textContent = toolHints[tool] ?? 'Drag in any plane to move the linked crosshairs.';
 }
 
@@ -139,7 +139,7 @@ function drawSlices() {
   if (!volume) return;
   for (const range of ranges) range.value = position[Number(range.dataset.axis)] + 1;
   showMeasurement();
-  sliceReadout.value = (position[2] + 1) + ' / ' + size;
+  sliceIndex.textContent = position[2] + 1;
   for (const canvas of canvases) {
     if ((canvas.dataset.plane === 'slice') === (mode === 'slice')) drawPlane(canvas);
   }
@@ -506,69 +506,16 @@ clearMeasurement.addEventListener('click', () => {
 });
 
 const poster = document.querySelector('#demo-poster');
-const picker = find('#demo-study');
+const picker = document.querySelector('#demo-study');
 const controls = find('#demo-controls');
 const status = find('#demo-status');
 const cache = new Map();
-const keyViews = new Map();
-const restore = find('#restore-view');
-find('#save-view').addEventListener('click', () => {
-  keyViews.set(picker.value, {
-    mode, position: [...position], imageView: { ...imageView },
-    window: [preset.value, level.value, width.value],
-    projection: projection.value, slab: slab.value, crosshairs: crosshairs.checked,
-    camera: { yaw, pitch, panX, panY, zoom },
-    renderPreset: renderPreset.value, orientation: orientation.value,
-  });
-  restore.disabled = false;
-  find('#key-view-status').textContent = 'Key view saved for this study.';
-});
-restore.addEventListener('click', () => {
-  const saved = keyViews.get(picker.value);
-  position.splice(0, position.length, ...saved.position);
-  imageView = { ...saved.imageView };
-  setWindow(...saved.window);
-  projection.value = saved.projection;
-  slab.value = saved.slab;
-  crosshairs.checked = saved.crosshairs;
-  ({ yaw, pitch, panX, panY, zoom } = saved.camera);
-  renderPreset.value = saved.renderPreset;
-  orientation.value = saved.orientation;
-  syncImageTools();
-  find(`[data-mode="${saved.mode}"]`).click();
-  find('#key-view-status').textContent = 'Key view restored.';
-});
-
-find('#export-view').addEventListener('click', () => {
-  let canvas = mode === 'volume' ? volumeCanvas : sliceCanvas;
-  if (mode === 'volume') drawVolume();
-  if (mode === 'mpr') {
-    canvas = document.createElement('canvas');
-    canvas.width = size * 3;
-    canvas.height = size;
-    const context = canvas.getContext('2d');
-    canvases.filter((item) => item !== sliceCanvas).forEach((item, index) => {
-      context.drawImage(item, index * size, 0);
-    });
-  }
-  const name = `axora-${picker.value}-${mode}.png`;
-  canvas.toBlob((blob) => {
-    if (!blob) return;
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = name;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  });
-});
-
 async function loadStudy() {
   activeLoad?.abort();
   const request = new AbortController();
   activeLoad = request;
   const name = picker.value;
   controls.disabled = true;
-  find('#key-view-status').textContent = '';
   stopCine();
   volume = undefined;
   status.textContent = `Loading ${picker.selectedOptions[0].textContent}…`;
@@ -596,7 +543,6 @@ async function loadStudy() {
     resetVolume();
     setWindow(study.preset, ...presets[study.preset]);
     syncImageTools();
-    restore.disabled = !keyViews.has(name);
     poster.hidden = true;
     controls.disabled = false;
     status.textContent = '';
@@ -611,6 +557,8 @@ async function loadStudy() {
 
 for (const canvas of canvases) canvas.width = canvas.height = size;
 for (const range of ranges) range.max = size;
+find('#slice-total').textContent = '/ ' + size;
 picker.addEventListener('change', loadStudy);
+picker.hidden = false;
 demo.hidden = false;
 loadStudy();

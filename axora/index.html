@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071323">
-  <meta name="description" content="Axora brings desktop-style DICOM tools to a modern cross-platform viewer, with linked MPR, 3D volume rendering, and saved key images.">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="description" content="Axora is a DICOM viewer for iPhone, iPad and Android. Scroll CT slices, move linked MPR crosshairs, rotate a 3D volume and save key images. Local studies need no account.">
   <title>Axora | DICOM viewer</title>
   <link rel="icon" type="image/png" href="brand-mark.png">
   <link rel="apple-touch-icon" href="brand-mark.png">
@@ -14,7 +14,7 @@
 <body>
   <header class="site-header wrap">
     <a class="brand" href="./" aria-label="Axora home">
-      <img src="brand-mark.png" width="56" height="56" alt="">
+      <img src="brand-mark.png" width="48" height="48" alt="">
       <span>Axora</span>
     </a>
     <nav aria-label="Main navigation">
@@ -26,16 +26,17 @@
   <main class="wrap">
     <section class="hero" aria-labelledby="title">
       <div class="intro">
-        <h1 id="title">Desktop DICOM tools, made for touch.</h1>
-        <p>Open a DICOM file or ZIP and start browsing. Axora pairs a modern, touch-friendly interface with tools like linked MPR, 3D volume rendering, measurements, and saved key images.</p>
+        <h1 id="title">A DICOM viewer that fits in your hand.</h1>
+        <p>Open a DICOM file or ZIP and scroll through the study. Move linked crosshairs through three planes, rotate a 3D volume, measure, and save key images. Local studies need no account.</p>
         <div class="hero-actions">
-          <a class="button" href="#download">Try Axora</a>
+          <a class="button" href="#download">Get Axora</a>
+          <a class="link-quiet" href="#preview">Try the demo</a>
         </div>
       </div>
 
       <section class="preview" id="preview" aria-labelledby="preview-title">
         <header class="preview-header">
-          <h2 id="preview-title">Interactive CT demo</h2>
+          <h2 id="preview-title">Try it on a real CT</h2>
           <select id="demo-study" aria-label="Sample study" hidden>
             <option value="chest">Chest CT</option>
             <option value="cardiac">Cardiac CTA</option>
@@ -140,29 +141,39 @@
             </details>
           </fieldset>
         </div>
-        <p class="demo-caption"><a href="studies/">Study sources and license</a></p>
       </section>
     </section>
 
+    <section class="shots" aria-labelledby="shots-title">
+      <div>
+        <h2 id="shots-title">The same tools, on your phone</h2>
+        <p>2D scrolling, linked MPR and 3D volumes, with touch controls built for a small screen.</p>
+      </div>
+      <ul>
+        <li><figure><img src="viewer.webp" width="720" height="1565" loading="lazy" alt="Axora on iPhone showing an axial chest CT slice with image overlays and a bottom toolbar."></figure></li>
+        <li><figure><img src="mpr.webp" width="720" height="1565" loading="lazy" alt="Axora on iPhone showing axial, sagittal and coronal chest CT planes with linked crosshairs."></figure></li>
+      </ul>
+    </section>
+
     <section class="workflow" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">What you can do with a study</h2>
+      <h2 id="workflow-title">From file to key image</h2>
       <ol>
-        <li><h3>Browse by series</h3><p>Open a study from your files, switch series, and adjust window and level as you scroll.</p></li>
-        <li><h3>Navigate three planes</h3><p>Move the crosshairs in a supported volume to locate the same point in axial, sagittal, and coronal views.</p></li>
-        <li><h3>Rotate a 3D volume</h3><p>Turn a supported volume to inspect it from a different angle, then zoom in for a closer look.</p></li>
+        <li><h3>Scroll a series</h3><p>Open a study from your files, switch series, and adjust window and level as you scroll.</p></li>
+        <li><h3>Follow a point in 3 planes</h3><p>Move the crosshairs in a supported volume to locate the same point in axial, sagittal, and coronal views.</p></li>
+        <li><h3>Turn a 3D volume</h3><p>Turn a supported volume to inspect it from a different angle, then zoom in for a closer look.</p></li>
         <li><h3>Save a key image</h3><p>Flag a slice, multiplanar view, or 3D view. Reopen the saved view from the key image list.</p></li>
       </ol>
     </section>
 
     <aside class="roadmap" aria-labelledby="roadmap-title">
       <h2 id="roadmap-title">AI tools in development</h2>
-      <p>The current viewer includes 2D, MPR, and 3D. AI-assisted features are planned for a future release.</p>
+      <p>Today’s viewer covers 2D, MPR and 3D. AI-assisted tools are planned for a later release.</p>
     </aside>
 
     <section class="downloads" id="download" aria-labelledby="download-title">
       <div>
         <h2 id="download-title">Get Axora</h2>
-        <p>Local studies open without an Axora account.</p>
+        <p>Local studies open without an account.</p>
       </div>
       <dl>
         <dt>iPhone and iPad</dt>
@@ -182,6 +193,7 @@
 
   <footer class="site-footer wrap">
     <span class="footer-brand">Axora <small>Not for diagnostic use.</small></span>
+    <a href="studies/">Demo scan credits</a>
     <a href="privacy.html">Privacy policy</a>
     <a href="mailto:forcefidele@protonmail.com">Contact</a>
   </footer>

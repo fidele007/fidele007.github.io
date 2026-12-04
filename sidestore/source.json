@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.2",
+          "buildVersion": "16",
+          "date": "2026-12-04",
+          "localizedDescription": "Refined the MPR and 3D volume toolbars, improved Settings navigation and popups, and kept Scalpel Undo in place when cut results appear.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.2-16/axora-0.4.2-16.ipa",
+          "size": 10287982,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.1",
           "buildVersion": "15",
           "date": "2026-12-04",

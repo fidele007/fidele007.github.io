@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.4",
+          "buildVersion": "18",
+          "date": "2026-12-05",
+          "localizedDescription": "Refined the touch MPR toolbar and consolidated 3D volume controls.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.4-18/axora-0.4.4-18.ipa",
+          "size": 10322996,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.3",
           "buildVersion": "17",
           "date": "2026-12-04",

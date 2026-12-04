@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.3",
+          "buildVersion": "17",
+          "date": "2026-12-04",
+          "localizedDescription": "Labelled layout picker with drag selection, native layout sheet on iPhone and popover on iPad, and touch MPR and 3D tools that fit the header row.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.3-17/axora-0.4.3-17.ipa",
+          "size": 10316474,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.2",
           "buildVersion": "16",
           "date": "2026-12-04",

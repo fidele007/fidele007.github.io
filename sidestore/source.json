@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.5",
+          "buildVersion": "19",
+          "date": "2026-12-05",
+          "localizedDescription": "Polished the 3D toolbar. Reset Scene is now a standalone action, and Fit Volume is under More Options.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.5-19/axora-0.4.5-19.ipa",
+          "size": 10316218,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.4",
           "buildVersion": "18",
           "date": "2026-12-05",

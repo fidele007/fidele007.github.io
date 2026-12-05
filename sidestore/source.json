@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.6",
+          "buildVersion": "20",
+          "date": "2026-12-05",
+          "localizedDescription": "Use one Annotations button in the 2D toolbar. Long-press the image for a scrollable native menu, including Delete all annotations on this image. To remove one annotation, select it and tap its trash button.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.6-20/axora-0.4.6-20.ipa",
+          "size": 10316172,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.5",
           "buildVersion": "19",
           "date": "2026-12-05",

@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.7",
+          "buildVersion": "21",
+          "date": "2026-12-05",
+          "localizedDescription": "Export an entire DICOM study as one ZIP, including reports and PDFs. Start from the study list or viewer sidebar.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.7-21/axora-0.4.7-21.ipa",
+          "size": 10351165,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.6",
           "buildVersion": "20",
           "date": "2026-12-05",

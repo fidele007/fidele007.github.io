@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.8",
+          "buildVersion": "22",
+          "date": "2026-12-06",
+          "localizedDescription": "Axora 0.4.8",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.8-22/axora-0.4.8-22.ipa",
+          "size": 46178290,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.7",
           "buildVersion": "21",
           "date": "2026-12-05",

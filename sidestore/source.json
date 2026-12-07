@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.10",
+          "buildVersion": "26",
+          "date": "2026-12-07",
+          "localizedDescription": "Native Axi sheet on iPhone, licence required for local Axi chat",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.10-26/axora-0.4.10-26.ipa",
+          "size": 46229123,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.9",
           "buildVersion": "25",
           "date": "2026-12-07",

@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.12",
+          "buildVersion": "28",
+          "date": "2026-12-07",
+          "localizedDescription": "Simpler Axi button that matches the toolbar. Android: Axi activation works, clearer access errors, no more blank screen on reopening, tidier top bar. iPhone: recovers if the system stops the page.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.12-28/axora-0.4.12-28.ipa",
+          "size": 46242728,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.11",
           "buildVersion": "27",
           "date": "2026-12-07",

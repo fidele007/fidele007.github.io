@@ -182,6 +182,15 @@
       "versions": [
         {
           "version": "0.4.9",
+          "buildVersion": "25",
+          "date": "2026-12-07",
+          "localizedDescription": "Native Axi sheet on iPhone, licence required for local Axi chat",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.9-25/axora-0.4.9-25.ipa",
+          "size": 46227002,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.4.9",
           "buildVersion": "24",
           "date": "2026-12-06",
           "localizedDescription": "Axi opens in a resizable sheet over the live DICOM viewer. Chat and Organs share the sheet. Improved swipe-to-delete, toolbar docking, keyboard spacing, image attachments, sent-image previews, and iOS Axi activation.",

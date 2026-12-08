@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.14",
+          "buildVersion": "30",
+          "date": "2026-12-08",
+          "localizedDescription": "Version aligned with Android. No notable changes on iPhone and iPad.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.14-30/axora-0.4.14-30.ipa",
+          "size": 47502536,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.13",
           "buildVersion": "29",
           "date": "2026-12-08",

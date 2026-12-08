@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.13",
+          "buildVersion": "29",
+          "date": "2026-12-08",
+          "localizedDescription": "Native Settings on iPhone, iPad and Android. Demo scans: fixed buttons, download percentage. New looping launch animation, animated Axi while replying, Axi intro before activation. Axi seats can cover several devices.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.13-29/axora-0.4.13-29.ipa",
+          "size": 47502784,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.12",
           "buildVersion": "28",
           "date": "2026-12-07",

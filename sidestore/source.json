@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.15",
+          "buildVersion": "31",
+          "date": "2026-12-09",
+          "localizedDescription": "MedGemma 2 in Axi, reasoning on; fixes a report that could loop. Devices under 12 GB get organ measurements only.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.15-31/axora-0.4.15-31.ipa",
+          "size": 47497931,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.14",
           "buildVersion": "30",
           "date": "2026-12-08",

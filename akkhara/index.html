@@ -4,6 +4,24 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<script>
+		(() => {
+			const url = new URL(window.location.href);
+			const params = url.searchParams;
+
+			if (params.has('checkout_id') || params.has('customer_session_token')) {
+				params.delete('checkout_id');
+				params.delete('customer_session_token');
+				window.history.replaceState(window.history.state, '', url);
+			}
+
+			if (params.get('purchased') === '1') {
+				document.addEventListener('DOMContentLoaded', () => {
+					document.getElementById('checkout-return').hidden = false;
+				});
+			}
+		})();
+	</script>
 	<title>Akkhara</title>
 	<link rel="icon" type="image/x-icon" href="favicon.ico">
 	<link rel="stylesheet" type="text/css" href="/style/layout.css">
@@ -49,6 +67,30 @@
 
 		#content a {
 			text-overflow: ellipsis;
+		}
+
+		#checkout-return {
+			margin: 1.5rem auto;
+			max-width: 42rem;
+			padding: 1rem 1.25rem;
+			border: 1px solid currentColor;
+			border-radius: 0.75rem;
+			line-height: 1.5;
+		}
+
+		#checkout-return h1 {
+			margin: 0;
+			font-size: 1.5rem;
+		}
+
+		#checkout-return .checkout-actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem 1.25rem;
+		}
+
+		#checkout-return a {
+			color: inherit;
 		}
 
 		#app-badges {
@@ -184,6 +226,18 @@
 		<div><strong>Akkhara (អក្ខរ)</strong></div>
 	</div>
 	<div id="content">
+		<section id="checkout-return" aria-labelledby="checkout-heading" hidden>
+			<h1 id="checkout-heading">Activate Akkhara Premium</h1>
+			<ol>
+				<li>Sign in to Polar with the email you used at checkout. Open your Akkhara Premium purchase and copy the license key.</li>
+				<li>In Akkhara, go to <strong>Settings → Restore purchase</strong>, paste the key, and select <strong>Verify license</strong>.</li>
+			</ol>
+			<div class="checkout-actions">
+				<a href="https://polar.sh/akkhara/portal" target="_blank" rel="noopener noreferrer">Find my license key</a>
+				<a href="akkhara://settings">Open Akkhara</a>
+			</div>
+			<p>If the app link is unavailable, open Akkhara from your desktop or Start menu.</p>
+		</section>
 		<div id="app-badges">
 			<a href="https://apps.apple.com/app/id6472619833" target="_blank">
 				<img src="./images/badges/appstore-badge.svg" height="50"/>

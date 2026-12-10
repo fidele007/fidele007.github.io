@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.17",
+          "buildVersion": "34",
+          "date": "2026-12-10",
+          "localizedDescription": "Test build: fix the app reloading while scrolling long series (memory)",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.17-34/axora-0.4.17-34.ipa",
+          "size": 47532129,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.16",
           "buildVersion": "33",
           "date": "2026-12-10",

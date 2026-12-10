@@ -182,6 +182,15 @@
       "versions": [
         {
           "version": "0.4.16",
+          "buildVersion": "33",
+          "date": "2026-12-10",
+          "localizedDescription": "Test build: fix the app reloading while scrolling long series (memory)",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.16-33/axora-0.4.16-33.ipa",
+          "size": 47539438,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.4.16",
           "buildVersion": "32",
           "date": "2026-12-10",
           "localizedDescription": "Axi: dictation on web/iOS/Android, memory and viewer commands, CT series attached as six slices, MedGemma 2 26B on 32 GB Macs. Viewer: enhanced multi-frame CT/MR open in MPR and 3D; two-phase contrast and repeated-position (diffusion, cine) series split and open as volumes. macOS build is ad-hoc signed.",

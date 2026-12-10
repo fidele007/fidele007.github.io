@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.16",
+          "buildVersion": "32",
+          "date": "2026-12-10",
+          "localizedDescription": "Axi: dictation on web/iOS/Android, memory and viewer commands, CT series attached as six slices, MedGemma 2 26B on 32 GB Macs. Viewer: enhanced multi-frame CT/MR open in MPR and 3D; two-phase contrast and repeated-position (diffusion, cine) series split and open as volumes. macOS build is ad-hoc signed.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.16-32/axora-0.4.16-32.ipa",
+          "size": 47537342,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.15",
           "buildVersion": "31",
           "date": "2026-12-09",

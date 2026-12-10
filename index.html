@@ -9,9 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;700&family=Space+Grotesk:wght@300;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>document.documentElement.classList.add("js");</script>
   <script id="tailwind-config">
     tailwind.config = {
       darkMode: "class",
+      future: {
+        hoverOnlyWhenSupported: true
+      },
       theme: {
         extend: {
           colors: {
@@ -33,6 +37,9 @@
             lg: "0px",
             xl: "0px",
             full: "9999px"
+          },
+          transitionTimingFunction: {
+            DEFAULT: "cubic-bezier(0.23, 1, 0.32, 1)"
           },
           fontFamily: {
             headline: ["Sora", "sans-serif"],
@@ -80,8 +87,49 @@
       color: #fff;
     }
 
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
     #mobile-menu {
-      transition: transform 0.3s ease-in-out;
+      transition: transform 350ms var(--ease-drawer);
+    }
+
+    .hero-in {
+      animation: rise 600ms var(--ease-out) var(--d, 0ms) both;
+    }
+
+    .js [data-reveal]:not([data-visible]) {
+      opacity: 0;
+    }
+
+    .js [data-reveal][data-visible] {
+      animation: rise 600ms var(--ease-out) var(--d, 0ms) both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        translate: 0 16px;
+      }
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-in,
+      .js [data-reveal][data-visible] {
+        animation-name: fade;
+      }
+
+      #mobile-menu {
+        transition-duration: 0ms;
+      }
     }
 
     #mobile-menu.hidden-menu {
@@ -106,8 +154,8 @@
       <a class="font-label text-xs uppercase font-bold tracking-widest hover:text-secondary transition-colors" href="#about">04. About</a>
     </nav>
     <div class="flex items-center gap-4">
-      <a class="hidden sm:block bg-secondary text-white px-6 py-2 font-label text-xs uppercase font-bold tracking-widest navy-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all" href="mailto:forcefidele@gmail.com">
-        Contact_Admin
+      <a class="hidden sm:block bg-secondary text-white px-6 py-2 font-label text-xs uppercase font-bold tracking-widest navy-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:translate-x-1 active:translate-y-1 active:shadow-none transition-[transform,box-shadow]" href="mailto:forcefidele@gmail.com">
+        Contact
       </a>
       <button class="md:hidden w-10 h-10 border-2 border-primary flex items-center justify-center bg-white" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
         <span class="material-symbols-outlined">menu</span>
@@ -123,53 +171,51 @@
     <a class="mobile-nav-link font-headline text-3xl font-black uppercase tracking-tighter" href="#experience">02. Experience</a>
     <a class="mobile-nav-link font-headline text-3xl font-black uppercase tracking-tighter" href="#education">03. Education</a>
     <a class="mobile-nav-link font-headline text-3xl font-black uppercase tracking-tighter" href="#about">04. About</a>
-    <a class="mt-auto bg-secondary text-white px-6 py-4 font-label text-sm uppercase font-bold tracking-widest navy-shadow text-center" href="mailto:forcefidele@gmail.com">
-      Contact_Admin
+    <a class="mt-auto bg-secondary text-white px-6 py-4 font-label text-sm uppercase font-bold tracking-widest navy-shadow text-center active:translate-x-1 active:translate-y-1 active:shadow-none transition-[transform,box-shadow]" href="mailto:forcefidele@gmail.com">
+      Contact
     </a>
   </div>
 
   <main class="relative z-10 pt-32 md:pt-40 px-4 sm:px-8 md:px-12 lg:px-24 max-w-7xl mx-auto" id="top">
     <section class="relative mb-24 md:mb-48 border-l-4 border-primary pl-4 md:pl-12" id="about">
-      <div class="absolute top-72 md:top-80 left-0 bg-primary text-white p-2 md:p-4 font-label text-[8px] md:text-[10px] uppercase font-bold transform -translate-x-1/2 rotate-90">Subject: Fidele_KIEN</div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div class="lg:col-span-7 flex flex-col gap-4">
-          <span class="font-label text-secondary font-bold tracking-[0.2em] md:tracking-[0.3em] uppercase text-[10px] md:text-xs mb-2">Ref: P-2024 / Archive</span>
-          <h1 class="font-headline text-3xl sm:text-5xl md:text-7xl font-black leading-[0.95] tracking-tighter uppercase mb-6">Solving problems <span class="text-secondary whitespace-nowrap">with code</span></h1>
-          <div class="flex flex-col sm:flex-row sm:items-center gap-6 md:gap-8">
+          <h1 style="--d: 0ms" class="hero-in font-headline text-3xl sm:text-5xl md:text-7xl font-black leading-[0.95] tracking-tighter uppercase mb-6">Solving problems <span class="text-secondary whitespace-nowrap">with code</span></h1>
+          <div style="--d: 90ms" class="hero-in flex flex-col sm:flex-row sm:items-center gap-6 md:gap-8">
             <img class="w-32 h-32 md:w-40 md:h-40 object-cover border-2 border-primary navy-shadow shrink-0" src="assets/profile-pro-squared.jpeg" alt="Force Fidele KIEN professional profile photo">
             <p class="font-body text-on-surface-variant text-base md:text-xl max-w-2xl font-medium leading-tight">
               Technical Project Manager & Software Engineer with 8 years of experience in software development. Expert in C#, Java, Python, and .NET, specializing in high-performance architectures and leading Agile/Scrum teams.
             </p>
           </div>
-          <div class="mt-8 md:mt-12 flex items-center gap-4 md:gap-6">
+          <div style="--d: 160ms" class="hero-in mt-8 md:mt-12 flex items-center gap-4 md:gap-6">
             <div class="flex gap-2 md:gap-4 shrink-0">
-              <a class="w-12 h-12 md:w-14 md:h-14 border-2 border-primary flex items-center justify-center hover:bg-secondary hover:border-secondary hover:text-white transition-all" href="https://github.com/fidele007" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <a class="w-12 h-12 md:w-14 md:h-14 border-2 border-primary flex items-center justify-center hover:bg-secondary hover:border-secondary hover:text-white transition-colors" href="https://github.com/fidele007" target="_blank" rel="noreferrer" aria-label="GitHub">
                 <span class="material-symbols-outlined">terminal</span>
               </a>
-              <a class="w-12 h-12 md:w-14 md:h-14 border-2 border-primary flex items-center justify-center hover:bg-secondary hover:border-secondary hover:text-white transition-all" href="#projects" aria-label="Projects">
+              <a class="w-12 h-12 md:w-14 md:h-14 border-2 border-primary flex items-center justify-center hover:bg-secondary hover:border-secondary hover:text-white transition-colors" href="#projects" aria-label="Projects">
                 <span class="material-symbols-outlined">code</span>
               </a>
             </div>
             <div class="h-0.5 flex-grow bg-primary"></div>
           </div>
         </div>
-        <div class="lg:col-span-5 border-2 border-primary p-6 md:p-8 bg-white navy-shadow">
-          <span class="font-label text-[10px] md:text-xs text-secondary font-bold uppercase tracking-[0.2em] mb-4 block">The_Mission</span>
-          <p class="font-body text-on-surface-variant text-base md:text-xl font-medium leading-relaxed mb-8">
+        <div style="--d: 220ms" class="hero-in lg:col-span-5 border-l-2 border-outline pl-6 md:pl-8 lg:mt-4">
+          <span class="font-label text-[10px] md:text-xs text-secondary font-bold uppercase tracking-[0.2em] mb-4 block">Mission</span>
+          <p class="font-body text-on-surface-variant text-base md:text-lg leading-relaxed mb-8">
             The best software starts with a problem worth solving. I strive to transform complexity into simple, reliable tools that help people work, learn, and create more effectively.
           </p>
           <div class="grid grid-cols-2 gap-6 md:gap-10 mb-8">
             <div>
-              <span class="font-headline text-secondary font-black text-3xl md:text-5xl block mb-2 leading-none">10+</span>
-              <span class="font-label text-[8px] md:text-[10px] uppercase font-bold tracking-widest text-on-surface-variant">Years Code Experience</span>
+              <span class="font-headline text-secondary font-black text-3xl md:text-5xl block mb-2 leading-none">8+</span>
+              <span class="font-label text-[8px] md:text-[10px] uppercase font-bold tracking-widest text-on-surface-variant">Years experience</span>
             </div>
             <div>
               <span class="font-headline text-secondary font-black text-3xl md:text-5xl block mb-2 leading-none">150+</span>
               <span class="font-label text-[8px] md:text-[10px] uppercase font-bold tracking-widest text-on-surface-variant">Completed Repos</span>
             </div>
           </div>
-          <a class="flex items-center gap-4 font-label text-[10px] md:text-xs uppercase font-bold tracking-widest text-primary hover:text-secondary transition-all group" href="CV_ForceFideleKIEN_English.pdf" target="_blank" rel="noreferrer">
-            [ Download Full Dossier ]
+          <a class="flex items-center gap-4 font-label text-[10px] md:text-xs uppercase font-bold tracking-widest text-primary hover:text-secondary transition-colors group" href="CV_ForceFideleKIEN_English.pdf" target="_blank" rel="noreferrer">
+            Download CV
             <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_right_alt</span>
           </a>
         </div>
@@ -177,16 +223,14 @@
     </section>
 
     <section class="mb-24 md:mb-48" id="projects">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 md:mb-12 border-b-2 border-primary pb-4 gap-4">
-        <h2 class="font-headline text-4xl md:text-5xl font-black tracking-tighter uppercase">Selected_Works</h2>
-        <span class="font-label text-xs md:text-sm font-bold bg-primary text-white px-4 py-1 self-start sm:self-auto">Catalogue // 01</span>
+      <div data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 md:mb-12 border-b-2 border-primary pb-4 gap-4">
+        <h2 class="font-headline text-4xl md:text-5xl font-black tracking-tighter uppercase">Projects</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
-        <article class="md:col-span-8 group relative border-2 border-primary p-2 bg-white navy-shadow hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
+        <article data-reveal class="md:col-span-8 group relative border-2 border-primary p-2 bg-white navy-shadow hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-[transform,box-shadow]">
           <a class="block relative aspect-video overflow-hidden border border-outline-variant" href="akkhara/" aria-label="Open Akkhara">
-            <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="akkhara/akkhara_banner.png" alt="Akkhara app banner">
-            <div class="absolute top-2 left-2 md:top-4 md:left-4 bg-primary text-white font-label text-[8px] md:text-[10px] px-2 md:px-3 py-1 uppercase font-bold tracking-widest">Case_Study_01</div>
+            <img class="w-full h-full object-cover [@media(hover:hover)]:grayscale group-hover:grayscale-0 transition-[filter] duration-300" src="akkhara/akkhara_banner.png" alt="Akkhara app banner">
           </a>
           <div class="p-4 md:p-6">
             <h3 class="font-headline text-2xl md:text-3xl font-bold mb-2 uppercase group-hover:text-secondary transition-colors">Akkhara (អក្ខរ)</h3>
@@ -200,22 +244,22 @@
           </div>
         </article>
 
-        <article class="md:col-span-4 group relative border-2 border-primary p-4 md:p-6 bg-white navy-shadow hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all flex flex-col">
+        <article data-reveal class="md:col-span-4 group relative border-2 border-primary p-4 md:p-6 bg-white navy-shadow hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-[transform,box-shadow] flex flex-col">
           <div class="bg-white p-4 border border-outline-variant mb-6 flex-grow flex items-center justify-center overflow-hidden min-h-[160px]">
-            <img alt="Bakong KHQR PHP SDK mark" class="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-700" src="site_logo.png">
+            <img alt="Bakong KHQR PHP SDK mark" class="w-full h-full object-contain [@media(hover:hover)]:grayscale group-hover:grayscale-0 transition-[filter] duration-300" src="site_logo.png">
           </div>
           <span class="font-label text-[10px] text-secondary font-bold uppercase mb-2">PHP SDK</span>
           <h3 class="font-headline text-xl md:text-2xl font-bold mb-4 uppercase">Bakong KHQR PHP SDK</h3>
           <p class="text-on-surface-variant text-[10px] md:text-xs font-medium leading-relaxed mb-6">
             A pure PHP rewrite of Cambodia's Bakong KHQR contactless payment SDK, published on Packagist.
           </p>
-          <a class="mt-auto w-full border-2 border-primary py-2 font-label text-[10px] font-bold uppercase hover:bg-primary hover:text-white transition-all text-center block" href="https://github.com/fidele007/bakong-khqr-php" target="_blank" rel="noreferrer">View_Source</a>
+          <a class="mt-auto w-full border-2 border-primary py-2 font-label text-[10px] font-bold uppercase hover:bg-primary hover:text-white transition-colors text-center block" href="https://github.com/fidele007/bakong-khqr-php" target="_blank" rel="noreferrer">View source</a>
         </article>
 
-        <article class="md:col-span-12 border-2 border-primary p-4 md:p-8 bg-secondary text-white navy-shadow flex flex-col md:flex-row justify-between items-center gap-8">
+        <article data-reveal class="md:col-span-12 border-2 border-primary p-4 md:p-8 bg-secondary text-white navy-shadow flex flex-col md:flex-row justify-between items-center gap-8">
           <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-center w-full">
             <div class="w-full md:w-1/2 aspect-video overflow-hidden border border-white/20 group">
-              <img alt="Plot Twist video thumbnail" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="plot-twist-video-thumbnail.jpg">
+              <img alt="Plot Twist video thumbnail" class="w-full h-full object-cover [@media(hover:hover)]:grayscale hover:grayscale-0 transition-[filter] duration-300" src="plot-twist-video-thumbnail.jpg">
             </div>
             <div class="flex-1">
               <h3 class="font-headline text-3xl md:text-4xl font-black mb-4 uppercase">Plot Twist</h3>
@@ -230,9 +274,9 @@
         </article>
       </div>
 
-      <div class="mt-12 md:mt-16 flex justify-center">
-        <a class="group flex items-center gap-4 border-2 border-primary px-6 md:px-8 py-3 md:py-4 bg-white navy-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all" href="https://github.com/fidele007" target="_blank" rel="noreferrer">
-          <span class="font-label text-xs md:text-sm font-bold uppercase tracking-[0.2em]">View_All_Works</span>
+      <div data-reveal class="mt-12 md:mt-16 flex justify-center">
+        <a class="group flex items-center gap-4 border-2 border-primary px-6 md:px-8 py-3 md:py-4 bg-white navy-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:translate-x-1 active:translate-y-1 active:shadow-none transition-[transform,box-shadow]" href="https://github.com/fidele007" target="_blank" rel="noreferrer">
+          <span class="font-label text-xs md:text-sm font-bold uppercase tracking-[0.2em]">All projects on GitHub</span>
           <span class="material-symbols-outlined text-secondary group-hover:translate-x-2 transition-transform">arrow_right_alt</span>
         </a>
       </div>
@@ -240,20 +284,19 @@
 
     <section class="mb-24 md:mb-48 grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-32">
       <div id="experience">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-12 md:mb-16 border-b-2 border-primary pb-4">
+        <div data-reveal class="flex flex-col sm:flex-row sm:items-center gap-4 mb-12 md:mb-16 border-b-2 border-primary pb-4">
           <h2 class="font-headline text-3xl md:text-4xl font-black tracking-tighter uppercase">Experience</h2>
-          <a class="flex items-center gap-2 border border-primary px-3 py-1 bg-white hover:bg-secondary hover:text-white transition-all font-label text-[10px] font-bold uppercase tracking-widest w-fit" href="CV_ForceFideleKIEN_English.pdf" target="_blank" rel="noreferrer">
+          <a class="flex items-center gap-2 border border-primary px-3 py-1 bg-white hover:bg-secondary hover:text-white transition-colors font-label text-[10px] font-bold uppercase tracking-widest w-fit" href="CV_ForceFideleKIEN_English.pdf" target="_blank" rel="noreferrer">
             <span class="material-symbols-outlined text-sm">download</span>
-            Download_CV
+            Download CV
           </a>
           <div class="hidden sm:block flex-grow h-px bg-outline"></div>
         </div>
         <div class="space-y-12 md:space-y-16">
-          <article class="relative group">
+          <article data-reveal class="relative group">
             <div class="flex flex-col">
               <div class="flex justify-between items-end mb-2">
                 <span class="font-label text-[9px] md:text-[10px] font-bold text-secondary uppercase tracking-[0.2em]">Dec 2018 - Aug 2025</span>
-                <span class="font-label text-[9px] md:text-[10px] border border-primary px-2 font-bold">LDR_01</span>
               </div>
               <h3 class="font-headline text-xl md:text-2xl font-bold uppercase group-hover:text-secondary transition-colors">Technical Project Manager</h3>
               <span class="text-primary/70 font-label text-xs md:text-sm font-bold uppercase mt-1">Tessi - I&T</span>
@@ -263,7 +306,7 @@
             </div>
           </article>
 
-          <article class="relative group">
+          <article data-reveal class="relative group">
             <div class="flex flex-col">
               <div class="flex justify-between items-end mb-2">
                 <span class="font-label text-[9px] md:text-[10px] font-bold text-secondary uppercase tracking-[0.2em]">Oct 2017 - Nov 2018</span>
@@ -276,7 +319,7 @@
             </div>
           </article>
 
-          <article class="relative group">
+          <article data-reveal class="relative group">
             <div class="flex flex-col">
               <div class="flex justify-between items-end mb-2">
                 <span class="font-label text-[9px] md:text-[10px] font-bold text-secondary uppercase tracking-[0.2em]">Mar 2017 - Sept 2017</span>
@@ -292,12 +335,12 @@
       </div>
 
       <div id="education">
-        <div class="flex items-center gap-4 mb-12 md:mb-16 border-b-2 border-primary pb-4">
-          <h2 class="font-headline text-3xl md:text-4xl font-black tracking-tighter uppercase">Academic</h2>
+        <div data-reveal class="flex items-center gap-4 mb-12 md:mb-16 border-b-2 border-primary pb-4">
+          <h2 class="font-headline text-3xl md:text-4xl font-black tracking-tighter uppercase">Education</h2>
           <div class="flex-grow h-px bg-outline"></div>
         </div>
         <div class="space-y-8 md:space-y-12">
-          <article class="p-6 md:p-8 border-2 border-primary bg-white navy-shadow hover:bg-surface-container transition-colors group relative overflow-hidden">
+          <article data-reveal class="p-6 md:p-8 border-2 border-primary bg-white navy-shadow hover:bg-surface-container transition-colors group relative overflow-hidden">
             <div class="absolute top-0 right-0 bg-secondary text-white p-1">
               <span class="material-symbols-outlined text-sm">school</span>
             </div>
@@ -306,15 +349,15 @@
             <p class="text-on-surface-variant text-xs md:text-sm font-bold mt-4">Université Paris-Saclay - Information and Content</p>
           </article>
 
-          <article class="p-6 md:p-8 border-2 border-primary bg-white navy-shadow hover:bg-surface-container transition-colors group relative overflow-hidden">
+          <article data-reveal class="p-6 md:p-8 border-2 border-primary bg-white navy-shadow hover:bg-surface-container transition-colors group relative overflow-hidden">
             <span class="font-label text-[10px] text-secondary font-bold uppercase tracking-widest mb-2 block">2014 - 2017</span>
             <h3 class="font-headline text-xl md:text-2xl font-bold uppercase leading-tight">Engineering Degree in Computer Science</h3>
             <p class="text-on-surface-variant text-xs md:text-sm font-bold mt-4">ENSIIE - Data Structures & Algorithms</p>
           </article>
 
-          <div class="mt-8 md:mt-12 bg-primary text-white p-6 md:p-8">
+          <div data-reveal class="mt-8 md:mt-12 bg-primary text-white p-6 md:p-8">
             <div class="flex items-center gap-4 mb-6">
-              <span class="font-label text-xs md:text-sm uppercase font-bold tracking-tighter text-secondary">Technical_Stack</span>
+              <span class="font-label text-xs md:text-sm uppercase font-bold tracking-tighter text-secondary">Technical stack</span>
             </div>
             <ul class="space-y-4 font-label text-[9px] md:text-[10px] font-bold uppercase tracking-widest">
               <li class="flex justify-between border-b border-white/20 pb-2">
@@ -338,43 +381,41 @@
   </main>
 
   <footer class="w-full flex flex-col items-center py-16 md:py-24 border-t-4 border-primary mt-12 md:mt-24 bg-white relative">
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white px-4 md:px-8 py-2 font-label text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] md:tracking-[0.4em] whitespace-nowrap">Finis_Archive</div>
     <div class="flex flex-wrap justify-center gap-8 md:gap-16 mb-8 md:mb-12 px-4 text-center">
       <a class="text-on-surface font-bold hover:text-secondary transition-colors uppercase font-label text-xs tracking-widest" href="https://twitter.com/fidel3007" target="_blank" rel="noreferrer">Twitter</a>
       <a class="text-on-surface font-bold hover:text-secondary transition-colors uppercase font-label text-xs tracking-widest" href="https://github.com/fidele007" target="_blank" rel="noreferrer">GitHub</a>
       <a class="text-on-surface font-bold hover:text-secondary transition-colors uppercase font-label text-xs tracking-widest" href="https://www.linkedin.com/in/force-fidele-kien/" target="_blank" rel="noreferrer">LinkedIn</a>
     </div>
-    <div class="font-label text-[8px] md:text-[10px] font-bold text-on-surface-variant mb-4 tracking-widest uppercase text-center px-4">© 2024 Force Fidele KIEN. All Rights Reserved. PRNT-v3.0</div>
+    <div class="font-label text-[8px] md:text-[10px] font-bold text-on-surface-variant mb-4 tracking-widest uppercase text-center px-4">© <span id="year">2026</span> Force Fidele KIEN</div>
     <div class="flex gap-4 md:gap-6">
-      <a class="text-on-surface-variant hover:text-secondary transition-colors text-[8px] md:text-[10px] font-bold font-label uppercase" href="akkhara/privacy.html">Privacy_Policy</a>
+      <a class="text-on-surface-variant hover:text-secondary transition-colors text-[8px] md:text-[10px] font-bold font-label uppercase" href="akkhara/privacy.html">Privacy policy</a>
       <span class="text-outline">/</span>
-      <a class="text-on-surface-variant hover:text-secondary transition-colors text-[8px] md:text-[10px] font-bold font-label uppercase" href="akkhara/terms.html">Terms_of_Service</a>
+      <a class="text-on-surface-variant hover:text-secondary transition-colors text-[8px] md:text-[10px] font-bold font-label uppercase" href="akkhara/terms.html">Terms of service</a>
     </div>
   </footer>
 
-  <div class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[100] flex flex-col gap-4 items-end">
-    <div class="bg-white border-2 border-primary p-3 md:p-4 navy-shadow hidden sm:block">
-      <div class="text-[9px] md:text-[10px] font-bold font-label uppercase text-secondary mb-1">System_Status</div>
-      <div class="flex items-center gap-2">
-        <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-        <span class="text-[9px] md:text-[10px] font-bold font-label uppercase">Online_Active</span>
-      </div>
-    </div>
-    <a class="w-12 h-12 md:w-14 md:h-14 bg-secondary text-white flex items-center justify-center navy-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all" href="mailto:forcefidele@gmail.com" aria-label="Email Force Fidele KIEN">
-      <span class="material-symbols-outlined">mail</span>
-    </a>
-  </div>
-
   <script>
-    const paperGrid = document.querySelector(".paper-grid");
     const menuToggle = document.getElementById("menu-toggle");
     const menuClose = document.getElementById("menu-close");
     const mobileMenu = document.getElementById("mobile-menu");
     const navLinks = document.querySelectorAll(".mobile-nav-link");
 
-    window.addEventListener("scroll", () => {
-      paperGrid.style.backgroundPosition = `0px ${window.pageYOffset * 0.2}px`;
-    });
+    const revealTargets = document.querySelectorAll("[data-reveal]");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        const entering = entries.filter((entry) => entry.isIntersecting);
+        entering.forEach((entry, index) => {
+          entry.target.style.setProperty("--d", `${Math.min(index * 70, 210)}ms`);
+          entry.target.setAttribute("data-visible", "");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -10% 0px" });
+
+      revealTargets.forEach((target) => revealObserver.observe(target));
+    } else {
+      revealTargets.forEach((target) => target.setAttribute("data-visible", ""));
+    }
 
     function toggleMenu() {
       const isOpening = mobileMenu.classList.contains("hidden-menu");
@@ -393,6 +434,8 @@
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
 
     console.log("%c FORCE FIDELE KIEN // DIGITAL ARCHIVE V3.0 ", "background: #1E293B; color: #F97316; font-weight: bold; padding: 10px; border-radius: 5px;");
   </script>

@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.19",
+          "buildVersion": "35",
+          "date": "2026-12-10",
+          "localizedDescription": "Axora 0.4.19: key image row actions, self-test fixes",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.19-35/axora-0.4.19-35.ipa",
+          "size": 47537647,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.17",
           "buildVersion": "34",
           "date": "2026-12-10",

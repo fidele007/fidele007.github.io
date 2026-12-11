@@ -181,6 +181,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.4.20",
+          "buildVersion": "36",
+          "date": "2026-12-11",
+          "localizedDescription": "Axi: rate and correct replies, recent chats with titles, dictation indicator, Explain this image in one step. Faster multi-frame JPEG, MPR/3D fit large series on mobile, steadier overlay.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.4.20-36/axora-0.4.20-36.ipa",
+          "size": 47688966,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.19",
           "buildVersion": "35",
           "date": "2026-12-10",

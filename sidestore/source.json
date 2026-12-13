@@ -190,6 +190,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.5.0",
+          "buildVersion": "37",
+          "date": "2026-12-13",
+          "localizedDescription": "Clinical History surfaces quotes and test results from study documents beside the scan, with links to their source pages and review for scanned results. Fixed hidden windows stalling while loading.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.5.0-37/axora-0.5.0-37.ipa",
+          "size": 47740955,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.4.20",
           "buildVersion": "36",
           "date": "2026-12-11",

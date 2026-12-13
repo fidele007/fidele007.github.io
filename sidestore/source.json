@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.3",
+          "buildVersion": "76",
+          "date": "2026-12-13",
+          "localizedDescription": "Drag Backspace left to delete from emoji search and drag back to restore text. This release also improves emoji suggestions and Khmer dictation, and adds calculations on the number pad.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.3-76/akkhara-keyboard-0.2.3-76.ipa",
+          "size": 53429113,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.2",
           "buildVersion": "75",
           "date": "2026-12-04",

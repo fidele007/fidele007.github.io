@@ -190,6 +190,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.5.1",
+          "buildVersion": "38",
+          "date": "2026-12-13",
+          "localizedDescription": "Copy Axi chat messages and edit earlier questions. On-device Axi drafts have clearer report sections. Fixed a jump when expanding sheets on iOS.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.5.1-38/axora-0.5.1-38.ipa",
+          "size": 47743281,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.5.0",
           "buildVersion": "37",
           "date": "2026-12-13",

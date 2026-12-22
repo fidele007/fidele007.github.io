@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.4",
+          "buildVersion": "77",
+          "date": "2026-12-22",
+          "localizedDescription": "The dictation language on the keyboard is now a pill that opens a menu. Speech models load only when you dictate.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.4-77/akkhara-keyboard-0.2.4-77.ipa",
+          "size": 53431629,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.3",
           "buildVersion": "76",
           "date": "2026-12-13",

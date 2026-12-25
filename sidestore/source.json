@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.5",
+          "buildVersion": "78",
+          "date": "2026-12-26",
+          "localizedDescription": "The keyboard now forgets a wrong correction once you undo it or type your word again, and Learned words lists the corrections it learned so you can remove them. “any” no longer turns into “aN”, and “dayoffs” becomes “days off”.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.5-78/akkhara-keyboard-0.2.5-78.ipa",
+          "size": 53452880,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.4",
           "buildVersion": "77",
           "date": "2026-12-22",

@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.6",
+          "buildVersion": "79",
+          "date": "2026-12-27",
+          "localizedDescription": "Correctly spelled words stay as you typed them: “us” no longer turns into “U's”, and a correction the keyboard learned from you only replaces a real word when the sentence calls for it.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.6-79/akkhara-keyboard-0.2.6-79.ipa",
+          "size": 53458895,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.5",
           "buildVersion": "78",
           "date": "2026-12-26",

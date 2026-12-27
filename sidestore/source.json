@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.7",
+          "buildVersion": "80",
+          "date": "2026-12-27",
+          "localizedDescription": "Khmer dictation now drops “អឺ” and similar filler sounds, and tidies a word you said twice when you restarted a sentence. Words you repeat on purpose are kept.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.7-80/akkhara-keyboard-0.2.7-80.ipa",
+          "size": 57021184,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.6",
           "buildVersion": "79",
           "date": "2026-12-27",

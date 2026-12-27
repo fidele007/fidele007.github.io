@@ -217,6 +217,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.6.0",
+          "buildVersion": "39",
+          "date": "2026-12-27",
+          "localizedDescription": "Easier tool strip with clearer selection, even spacing and optional names under every button. 3D asks before you lose cuts, measurements or snapshots. Search in reports.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/axora-0.6.0-39/axora-0.6.0-39.ipa",
+          "size": 47954844,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.5.1",
           "buildVersion": "38",
           "date": "2026-12-13",

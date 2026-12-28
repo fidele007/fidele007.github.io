@@ -12,17 +12,26 @@
       "bundleIdentifier": "com.forcefidele.akkhara-keyboard",
       "developerName": "Force Fidele KIEN",
       "subtitle": "Type Khmer your way",
-      "localizedDescription": "Akkhara Keyboard is a Khmer keyboard for iPhone with smart suggestions, autocorrection, swipe typing and voice dictation, all on your device.",
+      "localizedDescription": "A Khmer keyboard for iPhone with smart suggestions, autocorrection, swipe typing and on-device voice dictation. Download a model to dictate offline. GPL-3.0 source https://forcefidele.com/akkhara-keyboard/#source",
       "iconURL": "https://forcefidele.com/akkhara-keyboard/icon.png",
       "tintColor": "#1d5fc4",
       "category": "utilities",
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.8",
+          "buildVersion": "81",
+          "date": "2026-12-28",
+          "localizedDescription": "Voice donations have ended. Dictation still works offline after model download. Includes updated privacy information and backup safeguards. GPL-3.0 source https://forcefidele.com/akkhara-keyboard/#source",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.8-81/akkhara-keyboard-0.2.8-81.ipa",
+          "size": 57022012,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.7",
           "buildVersion": "80",
           "date": "2026-12-27",
-          "localizedDescription": "Khmer dictation now drops “អឺ” and similar filler sounds, and tidies a word you said twice when you restarted a sentence. Words you repeat on purpose are kept.",
+          "localizedDescription": "Khmer dictation now drops “អឺ” and similar filler sounds, and tidies a word you said twice when you restarted a sentence. Words you repeat on purpose are kept. GPL-3.0 source https://forcefidele.com/akkhara-keyboard/#source",
           "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.7-80/akkhara-keyboard-0.2.7-80.ipa",
           "size": 57021184,
           "minOSVersion": "16.0"

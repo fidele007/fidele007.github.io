@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.9",
+          "buildVersion": "82",
+          "date": "2026-12-28",
+          "localizedDescription": "Updated open-source credits for the speech models and libraries. Voice donations ended in 0.2.8, and dictation works offline after the model download.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.9-82/akkhara-keyboard-0.2.9-82.ipa",
+          "size": 57055439,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.8",
           "buildVersion": "81",
           "date": "2026-12-28",

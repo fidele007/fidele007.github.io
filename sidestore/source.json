@@ -210,6 +210,15 @@
       "versions": [
         {
           "version": "1.5.1",
+          "buildVersion": "47",
+          "date": "2026-12-29",
+          "localizedDescription": "Premium on SideStore is now unlocked with a Polar license key.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akara-1.5.1-47/akara-1.5.1-47.ipa",
+          "size": 80960971,
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.5.1",
           "buildVersion": "46",
           "date": "2026-11-08",
           "localizedDescription": "First SideStore build. Requires iOS 15.",

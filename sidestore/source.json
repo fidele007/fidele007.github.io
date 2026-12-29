@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.10",
+          "buildVersion": "83",
+          "date": "2026-12-29",
+          "localizedDescription": "Fixes English autocorrect when French is also enabled (“need go” becomes “need to”). Two words you type apart are no longer joined just because you once typed them together. French phrases such as “on va” stay as typed when a sentence starts in English.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.10-83/akkhara-keyboard-0.2.10-83.ipa",
+          "size": 57056862,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.9",
           "buildVersion": "82",
           "date": "2026-12-28",

@@ -95,14 +95,15 @@
     .feature strong { display: block; margin-bottom: 14px; font: 700 22px/1.15 var(--display); }
     .feature p { margin: 0; color: var(--ink-soft); font-size: 16px; }
 
-    .final { position: relative; overflow: hidden; padding: clamp(100px, 15vw, 180px) 0; background: var(--gold); text-align: center; }
+    .final { position: relative; overflow: hidden; overflow: clip; padding: clamp(100px, 15vw, 180px) 0; background: var(--gold); text-align: center; }
     .final::before, .final::after { position: absolute; width: 270px; aspect-ratio: 1; border: 3px solid var(--ink); border-radius: 50%; content: ""; }
     .final::before { top: -160px; left: 3%; }
     .final::after { right: 4%; bottom: -185px; width: 360px; }
     .final > .shell { position: relative; z-index: 1; }
-    .final h2 { max-width: 11ch; margin: 0 auto 28px; font: 700 clamp(3rem, 8vw, 7rem)/.92 var(--display); letter-spacing: -.035em; }
+    .final h2 { max-width: 11ch; margin: 56px auto 28px; font: 700 clamp(3rem, 8vw, 7rem)/.92 var(--display); letter-spacing: -.035em; }
     .final p { max-width: 44ch; margin: 0 auto 34px; }
     .final .button { background: var(--cream); }
+    #source { scroll-margin-top: 120px; }
 
     footer { background: var(--ink); color: var(--cream); }
     .footer-inner { display: flex; justify-content: space-between; gap: 30px; align-items: center; min-height: 120px; }
@@ -191,6 +192,7 @@
       .step { grid-template-columns: 44px 1fr; gap: 14px; padding: 30px 0; }
       .features { grid-template-columns: 1fr; gap: 42px; padding: 80px 0; }
       .feature, .feature:first-child, .feature:last-child { padding: 0; border: 0; }
+      .final::before { top: -200px; }
       .final h2 { font-size: clamp(2.6rem, 13vw, 3.8rem); }
       .footer-inner { align-items: flex-start; flex-direction: column; padding: 36px 0; }
     }
@@ -320,7 +322,7 @@
     <section class="final" id="get">
       <div class="shell" data-reveal>
         <p class="eyebrow" id="source" data-km="កូដប្រភព · GPL-3.0">Source code · GPL-3.0</p>
-        <p><a href="https://github.com/fidele007/akkhara-keyboard" data-km="មើលកូដលើ GitHub">View on GitHub</a> · <a href="https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-source/Akkhara-Keyboard-0.2.11-source.tar.gz" data-km="ទាញយកកូដ 0.2.11">Download 0.2.11 source</a> · <a href="https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-source/Akkhara-Keyboard-0.2.10-source.tar.gz" data-km="កូដ 0.2.10">0.2.10 source</a> · <a href="https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-source/Akkhara-Keyboard-0.2.9-source.tar.gz" data-km="កូដ 0.2.9">0.2.9 source</a> · <a href="https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-source/Akkhara-Keyboard-0.2.8-source.tar.gz" data-km="កូដ 0.2.8">0.2.8 source</a> · <a href="https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-source/Akkhara-Keyboard-0.2.7-source.tar.gz" data-km="កូដ 0.2.7">0.2.7 source</a> · <a href="https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-source/Earlier-source.tar.gz" data-km="បំណះកូដកំណែចាស់">Earlier source patches</a></p>
+        <p><a href="https://github.com/fidele007/akkhara-keyboard">github.com/fidele007/akkhara-keyboard</a></p>
         <a class="button" href="https://play.google.com/store/apps/details?id=com.forcefidele.akkhara.keyboard" data-km="ទាញយកពី Google Play">Get it on Google Play</a>
         <h2 data-km="ត្រៀមខ្លួនហើយឬនៅ?">Ready when you are.</h2>
         <p data-km="មានសំណួរ មតិយោបល់ ឬពាក្យដែលក្ដារចុចកែខុសជានិច្ច? សរសេរមកប្រាប់បាន។">Questions, feedback or a word the keyboard keeps getting wrong? Write in.</p>

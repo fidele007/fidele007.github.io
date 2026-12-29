@@ -1,0 +1,105 @@
+:root {
+  --blue: #1d5fc4;
+  --gold: #f6c637;
+  --gold-edge: #b88a0c;
+  --bg: #f8f9fc;
+  --ink: #0d1b3d;
+  --ink-soft: #44506e;
+  --line: #cdd5e6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--bg); font: 18px/1.55 "Atkinson Hyperlegible", "Google Sans", "Noto Sans Khmer", sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--blue); text-underline-offset: 4px; }
+h1, h2, h3, p, dl, dd, ol, figure { margin: 0; }
+h1 { font-size: clamp(38px, 4vw, 56px); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 3vw, 40px); line-height: 1.15; letter-spacing: -.015em; }
+h3 { font-size: 21px; line-height: 1.3; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+.shell { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+.small { font-size: 16px; color: var(--ink-soft); }
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 20; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 700; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-weight: 700; font-size: 20px; text-decoration: none; }
+.brand img { width: 40px; border-radius: 9px; }
+.top nav { display: flex; gap: 24px; font-size: 17px; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Buttons are keycaps. Gold is only for downloads. */
+.key-button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 9px; background: var(--gold); box-shadow: 0 3px 0 var(--gold-edge); color: var(--ink); font-weight: 700; text-decoration: none; }
+.key-button:hover { background: #ffd658; }
+.key-button:active { transform: translateY(3px); box-shadow: none; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.shot { width: 100%; border-radius: 4.2% / 6.2%; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 88px); align-items: start; padding-block: clamp(16px, 2vw, 28px) 0; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-top: clamp(0px, 5vw, 72px); }
+.lede { max-width: 32em; font-size: 20px; }
+.typed { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.2; color: var(--ink-soft); }
+.word { font: 700 clamp(104px, 15.4vw, 222px)/1.4 "Google Sans", "Noto Sans Khmer", sans-serif; color: var(--blue); white-space: nowrap; margin-left: -.03em; }
+.gloss { margin-bottom: 20px; }
+
+.block { padding-top: clamp(80px, 10vw, 136px); }
+.intro { max-width: 36em; margin-top: 12px; }
+.ways { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 48px clamp(32px, 5vw, 72px); margin-top: 32px; }
+.ways h3 { margin: 20px 0 4px; }
+.ways p { max-width: 32em; }
+.shots { margin-top: 24px; }
+.swipe { position: relative; }
+.swipe .shot { border-radius: 5.8% / 8.6%; }
+.swipe svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.swipe path { fill: none; stroke: var(--blue); stroke-opacity: .72; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.swipe circle { fill: var(--blue); }
+
+/* Six layouts side by side; scrolls sideways. */
+.strip { display: flex; align-items: flex-end; gap: 28px; margin-top: 32px; padding: 6px max(clamp(16px, 4vw, 40px), calc((100vw - 1100px) / 2)) 20px; overflow-x: auto; }
+.strip:focus-visible { outline-offset: -3px; }
+.strip figure { flex: 0 0 clamp(290px, 27vw, 350px); }
+.strip figcaption { margin-top: 12px; font-weight: 700; }
+.mini { display: grid; gap: 5px; font: 15px/1 "Google Sans", "Noto Sans Khmer", sans-serif; }
+.mini div { display: flex; justify-content: center; gap: 4px; }
+.mini i, .mini b { flex: 0 1 calc((100% - (var(--n) - 1) * 4px) / var(--n)); display: grid; place-items: center; height: 38px; min-width: 0; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 #aab5cd, 0 0 0 1px #e3e8f3; font-style: normal; }
+.mini b { background: #dce4f5; }
+
+#privacy dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; margin-top: 32px; }
+#privacy dt { font-weight: 700; }
+#privacy dd { color: var(--ink-soft); }
+
+.install { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(32px, 6vw, 88px); margin-top: 32px; }
+.install ol { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 24px; padding-left: 1.3em; }
+.contact { margin-top: 48px; }
+.contact a { display: inline-block; padding: 8px 0; font-weight: 700; }
+
+footer { margin-top: clamp(80px, 10vw, 136px); font-size: 16px; }
+.foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 88px); padding-block: 0 48px; }
+.foot::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--line); }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+summary { padding: 10px 0; cursor: pointer; }
+
+/* Khmer needs taller lines and no tracking. */
+:lang(km) { letter-spacing: 0; }
+html:lang(km) h1, html:lang(km) h2, html:lang(km) h3 { letter-spacing: 0; line-height: 1.45; }
+html:lang(km) h1 { font-size: clamp(34px, 3.5vw, 48px); }
+
+@media (max-width: 800px) {
+  .hero, .ways, .install, .foot, #privacy dl { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { padding-top: 0; }
+  .word { font-size: min(33vw, 200px); }
+}
+
+/* The swipe trail draws itself once as it scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .swipe path { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 60% cover 50%; }
+    .swipe circle { animation: lift linear both; animation-timeline: view(); animation-range: cover 45% cover 50%; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes lift { from { opacity: 0; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.12",
+          "buildVersion": "84",
+          "date": "2026-12-31",
+          "localizedDescription": "The app is now named Akkhara Keyboard. Roman words left in Latin can be turned into one Khmer phrase from the suggestion bar. New in settings: key vibration (needs Full Access), a switch for the subscript flick, a voice model update check and crash report export. More of the app is in Khmer.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.12-84/akkhara-keyboard-0.2.12-84.ipa",
+          "size": 57130162,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.10",
           "buildVersion": "83",
           "date": "2026-12-29",

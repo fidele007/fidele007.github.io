@@ -19,6 +19,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.2.13",
+          "buildVersion": "85",
+          "date": "2027-01-02",
+          "localizedDescription": "With no Khmer before it, an English or French word such as “Im” is now corrected as usual (“I'm”) even if you gave it a custom Khmer spelling. Your Khmer word stays in the suggestion bar, and Space still converts it after Khmer. The keyboard is now listed as “Akkhara” when you switch keyboards.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akkhara-keyboard-0.2.13-85/akkhara-keyboard-0.2.13-85.ipa",
+          "size": 57144954,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.2.12",
           "buildVersion": "84",
           "date": "2026-12-31",

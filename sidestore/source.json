@@ -227,6 +227,15 @@
       ],
       "versions": [
         {
+          "version": "1.7.0",
+          "buildVersion": "49",
+          "date": "2027-01-03",
+          "localizedDescription": "A new look on iPhone and iPad.\n• Liquid Glass buttons, bars and dialogs on iOS 26 and later. You can turn it off in Settings.\n• New search home, with recent words, results grouped by dictionary and A to Z browsing.\n• iPad shows your words and the definition side by side, with a sidebar.\n• Settings now look and feel like iOS.\n• Fixed the false update message at startup and a help page that could not be closed.",
+          "downloadURL": "https://github.com/fidele007/fidele007.github.io/releases/download/akara-1.7.0-49/akara-1.7.0-49.ipa",
+          "size": 80903512,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.5.1",
           "buildVersion": "47",
           "date": "2026-12-29",
